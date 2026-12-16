@@ -1,0 +1,18 @@
+kind: "CDN"
+version: "1"
+metadata:
+  envTypes: ["dev", "stage", "prod"]
+data:
+  globalSettings:
+    rules:
+      - name: allow-package-manager-from-my-network
+        when:
+          allOf:
+            - reqProperty: tier
+              equals: author
+            - reqProperty: clientIp
+              in: ["103.43.114.129"]
+        action:
+          type: set
+          settings:
+            blockPackageManagerAccess: false
